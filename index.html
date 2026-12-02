@@ -17,25 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
 
-<!--
-  ===== PIXEL DO META =====
-  1) Troque PIXEL_ID pelo número do pixel (Gerenciador de Eventos).
-  2) Tire os marcadores de comentário deste bloco.
-  O evento "Lead" já é disparado no clique de qualquer botão "Entrar no grupo" (ver script no fim da página).
-
+<!-- Meta Pixel Code -->
 <script>
-  var PIXEL_ID = 'PIXEL_ID';
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', PIXEL_ID);
+  fbq('init', '1659989302531799');
   fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=PIXEL_ID&ev=PageView&noscript=1"></noscript>
--->
+  src="https://www.facebook.com/tr?id=1659989302531799&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 
 <style>
 /* Paleta e fontes do Manual de Marca Máscara Green v1.1 */
@@ -289,7 +283,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
         <p class="kicker">Grupo gratuito no Telegram</p>
         <h1 id="titulo" class="t"><span class="nw">Todo palpite</span> <span class="nw">tem um <em>porquê.</em></span></h1>
         <p class="sub">Tips de <strong>escanteios</strong> e <strong>ambos marcam</strong>, com a análise pré-jogo explicada antes da bola rolar.</p>
-        <a class="cta js-cta" href="https://t.me/SEU_GRUPO" rel="noopener" data-cta="hero">
+        <a class="cta js-cta" href="https://t.me/+kGXm5F9SZEs0MzNh" rel="noopener" data-cta="hero">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3a1.2 1.2 0 0 0-1.62-1.33L2.8 9.73c-1.2.47-1.19 1.15-.22 1.45l4.5 1.4 1.73 5.3c.21.58.1.81.71.81.47 0 .68-.21.94-.47l2.25-2.18 4.68 3.46c.86.47 1.48.23 1.7-.8l3.07-14.4ZM8.2 12.27l9.9-6.25c.49-.3.94-.14.57.19l-8.47 7.65-.33 3.52-1.67-5.11Z"/></svg>
           Entrar no grupo do Telegram
         </a>
@@ -360,7 +354,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
           <h2 class="t">Entre e veja o <span style="color:var(--neon)">porquê</span></h2>
           <p>Leva poucos segundos. O link abre direto no app do Telegram.</p>
         </div>
-        <a class="cta js-cta" href="https://t.me/SEU_GRUPO" rel="noopener" data-cta="beneficios">
+        <a class="cta js-cta" href="https://t.me/+kGXm5F9SZEs0MzNh" rel="noopener" data-cta="beneficios">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3a1.2 1.2 0 0 0-1.62-1.33L2.8 9.73c-1.2.47-1.19 1.15-.22 1.45l4.5 1.4 1.73 5.3c.21.58.1.81.71.81.47 0 .68-.21.94-.47l2.25-2.18 4.68 3.46c.86.47 1.48.23 1.7-.8l3.07-14.4ZM8.2 12.27l9.9-6.25c.49-.3.94-.14.57.19l-8.47 7.65-.33 3.52-1.67-5.11Z"/></svg>
           Entrar no grupo do Telegram
         </a>
@@ -388,16 +382,23 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
 
 <script>
 /* ===== Troque aqui o link do grupo ===== */
-const TELEGRAM_URL = "https://t.me/SEU_GRUPO";
+const TELEGRAM_URL = "https://t.me/+kGXm5F9SZEs0MzNh";
 
 (function(){
   // Links dos botões + evento Lead do Pixel do Meta
   document.querySelectorAll('.js-cta').forEach(function(a){
     a.href = TELEGRAM_URL;
-    a.addEventListener('click', function(){
-      if (typeof window.fbq === 'function') {
+    a.addEventListener('click', function(ev){
+      // Evento de conversão Lead no Pixel; espera um instante antes de abrir o Telegram
+      if (typeof window.fbq !== 'function') return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) {
         window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta });
+        return;
       }
+      ev.preventDefault();
+      var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta }, { eventID: eventId });
+      setTimeout(function(){ window.location.href = TELEGRAM_URL; }, 350);
     });
   });
   document.getElementById('ano').textContent = new Date().getFullYear();
