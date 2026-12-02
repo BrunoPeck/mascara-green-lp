@@ -114,6 +114,8 @@ header .logo{width:190px;height:auto}
 /* Avatar: portal — o Máscara surge, se mexe e some dentro do círculo */
 @property --r{syntax:'<percentage>';inherits:false;initial-value:115%}
 .avatar{position:absolute;inset:9%;border-radius:50%;overflow:hidden;isolation:isolate;
+  clip-path:circle(50% at 50% 50%);-webkit-clip-path:circle(50% at 50% 50%);
+  -webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);
   background:radial-gradient(circle,#1a5a33 0%,#0b2a19 45%,#07100C 75%);
   box-shadow:0 0 0 2px rgba(157,255,0,.55),0 0 60px rgba(8,122,69,.65),0 0 140px rgba(157,255,0,.18)}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
