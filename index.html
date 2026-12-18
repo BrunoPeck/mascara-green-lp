@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3a1.2 1.2 0 0 0-1.62-1.33L2.8 9.73c-1.2.47-1.19 1.15-.22 1.45l4.5 1.4 1.73 5.3c.21.58.1.81.71.81.47 0 .68-.21.94-.47l2.25-2.18 4.68 3.46c.86.47 1.48.23 1.7-.8l3.07-14.4ZM8.2 12.27l9.9-6.25c.49-.3.94-.14.57.19l-8.47 7.65-.33 3.52-1.67-5.11Z"/></svg>
           Entrar no grupo do Telegram
         </a>
-        <p class="micro"><span>Entrada gratuita</span><span>Somente maiores de 18 anos</span></p>
+        <p class="micro"><span>Entrada gratuita</span><span>Abre no app do Telegram</span><span>Somente maiores de 18 anos</span></p>
         <a class="scroll-cue" href="#beneficios"><i></i>O que você recebe</a>
       </div>
 
@@ -352,7 +352,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
       <div class="cta-block reveal">
         <div>
           <h2 class="t">Entre e veja o <span style="color:var(--neon)">porquê</span></h2>
-          <p>Leva poucos segundos. O link abre direto no app do Telegram.</p>
+          <p>Leva poucos segundos. O link abre direto no app do Telegram (precisa ter o Telegram instalado).</p>
         </div>
         <a class="cta js-cta" href="https://t.me/+6CYI-4vDbNY0MTkx" rel="noopener" data-cta="beneficios">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3a1.2 1.2 0 0 0-1.62-1.33L2.8 9.73c-1.2.47-1.19 1.15-.22 1.45l4.5 1.4 1.73 5.3c.21.58.1.81.71.81.47 0 .68-.21.94-.47l2.25-2.18 4.68 3.46c.86.47 1.48.23 1.7-.8l3.07-14.4ZM8.2 12.27l9.9-6.25c.49-.3.94-.14.57.19l-8.47 7.65-.33 3.52-1.67-5.11Z"/></svg>
@@ -383,22 +383,36 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
 <script>
 /* ===== Troque aqui o link do grupo ===== */
 const TELEGRAM_URL = "https://t.me/+6CYI-4vDbNY0MTkx";
+// Abre direto no app (tg://); se o app não abrir em ~1,2 s, cai no t.me como antes.
+const TELEGRAM_APP = "tg://join?invite=" + TELEGRAM_URL.split("/+")[1];
+
+function abrirTelegram(){
+  var saiu = false;
+  function marca(){ if (document.hidden) saiu = true; }
+  document.addEventListener('visibilitychange', marca);
+  window.addEventListener('pagehide', function(){ saiu = true; }, { once: true });
+  window.location.href = TELEGRAM_APP;
+  setTimeout(function(){
+    document.removeEventListener('visibilitychange', marca);
+    if (!saiu && !document.hidden) window.location.href = TELEGRAM_URL;
+  }, 1200);
+}
 
 (function(){
   // Links dos botões + evento Lead do Pixel do Meta
   document.querySelectorAll('.js-cta').forEach(function(a){
     a.href = TELEGRAM_URL;
     a.addEventListener('click', function(ev){
-      // Evento de conversão Lead no Pixel; espera um instante antes de abrir o Telegram
-      if (typeof window.fbq !== 'function') return;
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) {
-        window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta });
         return;
       }
       ev.preventDefault();
-      var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta }, { eventID: eventId });
-      setTimeout(function(){ window.location.href = TELEGRAM_URL; }, 350);
+      if (typeof window.fbq === 'function') {
+        var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        window.fbq('track', 'Lead', { content_name: 'Grupo Telegram', cta: a.dataset.cta }, { eventID: eventId });
+      }
+      setTimeout(abrirTelegram, 300);
     });
   });
   document.getElementById('ano').textContent = new Date().getFullYear();
