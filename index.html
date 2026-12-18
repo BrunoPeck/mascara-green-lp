@@ -384,7 +384,7 @@ footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + env(safe-are
 /* ===== Troque aqui o link do grupo ===== */
 const TELEGRAM_PADRAO = "https://t.me/+1Uzk55nAm6czNDkx";
 // Um convite por campanha (o Telegram conta quem entrou por cada um).
-// A campanha é escolhida por ?l=1..5 ou por "L1".."L5" no nome da campanha (utm_campaign).
+// A campanha é escolhida por ?l=1..5 ou por "CP 1".."CP 5" (ou "L1".."L5") no nome da campanha (utm_campaign).
 const LINKS_CAMPANHA = {
   "1": "https://t.me/+_2oCzCnriRtmZGJh",
   "2": "https://t.me/+i4e10K8zcdM5NDdh",
@@ -396,7 +396,7 @@ const TELEGRAM_URL = (function(){
   try {
     var q = new URLSearchParams(location.search);
     var n = q.get("l");
-    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])l([1-5])(?![0-9])/i); if (m) n = m[1]; }
+    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-5])(?![0-9])/i); if (m) n = m[1]; }
     if (n && LINKS_CAMPANHA[n]) { try { sessionStorage.setItem("mg_l", n); } catch(e){} return LINKS_CAMPANHA[n]; }
     var salvo = null; try { salvo = sessionStorage.getItem("mg_l"); } catch(e){}
     if (salvo && LINKS_CAMPANHA[salvo]) return LINKS_CAMPANHA[salvo];
