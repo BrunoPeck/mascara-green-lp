@@ -390,13 +390,14 @@ const LINKS_CAMPANHA = {
   "2": "https://t.me/+i4e10K8zcdM5NDdh",
   "3": "https://t.me/+s7fVz7jOD6w0ZTkx",
   "4": "https://t.me/+oKa1yps-Heg1N2Mx",
-  "5": "https://t.me/+MgeQl28tkxk5Njgx"
+  "5": "https://t.me/+MgeQl28tkxk5Njgx",
+  "6": "https://t.me/+3tCUkMxVTUoyMmYx"
 };
 const TELEGRAM_URL = (function(){
   try {
     var q = new URLSearchParams(location.search);
     var n = q.get("l");
-    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-5])(?![0-9])/i); if (m) n = m[1]; }
+    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9])(?![0-9])/i); if (m) n = m[1]; }
     if (n && LINKS_CAMPANHA[n]) { try { sessionStorage.setItem("mg_l", n); } catch(e){} return LINKS_CAMPANHA[n]; }
     var salvo = null; try { salvo = sessionStorage.getItem("mg_l"); } catch(e){}
     if (salvo && LINKS_CAMPANHA[salvo]) return LINKS_CAMPANHA[salvo];
