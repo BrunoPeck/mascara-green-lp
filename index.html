@@ -391,13 +391,23 @@ const LINKS_CAMPANHA = {
   "3": "https://t.me/+s7fVz7jOD6w0ZTkx",
   "4": "https://t.me/+oKa1yps-Heg1N2Mx",
   "5": "https://t.me/+MgeQl28tkxk5Njgx",
-  "6": "https://t.me/+3tCUkMxVTUoyMmYx"
+  "6": "https://t.me/+3tCUkMxVTUoyMmYx",
+  "7": "https://t.me/+xMRXDMO95b0xNGYx",
+  "8": "https://t.me/+GONwhHJrz7w1ZThh",
+  "9": "https://t.me/+CfDO-1wKyzQxZDQx",
+  "10": "https://t.me/+sLUVmnAKqp9iZDJh",
+  "11": "https://t.me/+eK7WrgCEmD0yNzMx",
+  "12": "https://t.me/+Kqn9UbrTi8w3MzFh",
+  "13": "https://t.me/+FKuLrfLa24pmMDIx",
+  "14": "https://t.me/+kJl6x4omK0MwODkx",
+  "15": "https://t.me/+6MTY32xSSJw3Nzg5",
+  "16": "https://t.me/+YFKu3WqGnGgwOTJh"
 };
 const TELEGRAM_URL = (function(){
   try {
     var q = new URLSearchParams(location.search);
     var n = q.get("l");
-    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9])(?![0-9])/i); if (m) n = m[1]; }
+    if (!n) { var m = (q.get("utm_campaign") || "").match(/(?:^|[^a-z0-9])(?:l|cp)\s*([1-9][0-9]?)(?![0-9])/i); if (m) n = m[1]; }
     if (n && LINKS_CAMPANHA[n]) { try { sessionStorage.setItem("mg_l", n); } catch(e){} return LINKS_CAMPANHA[n]; }
     var salvo = null; try { salvo = sessionStorage.getItem("mg_l"); } catch(e){}
     if (salvo && LINKS_CAMPANHA[salvo]) return LINKS_CAMPANHA[salvo];
